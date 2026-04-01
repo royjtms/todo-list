@@ -37,7 +37,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: url(image/pexels-kseniya-lapteva-93670191-9176066.jpg) no-repeat center / cover fixed;
+  background: url(image/bodybg.jpg) no-repeat center / cover fixed;
   overflow-x: hidden;
   position: relative;
 }
@@ -528,11 +528,6 @@ body::before {
 }
 
 .empty-state.visible { display: flex; }
-
-.empty-image {
-  width: 110px;
-  filter: drop-shadow(0 4px 12px rgba(255,111,145,.3)) grayscale(0.3);
-}
 
 .empty-label {
   font-size: .82rem;
