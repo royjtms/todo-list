@@ -3,38 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To Do List App</title>
+  <title>Track Your Dailies</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
+  <!-- Decorative background blobs -->
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+  <div class="bg-blob bg-blob--3"></div>
+
   <div class="container">
     <div class="todo-app">
-      <h1>To-Do Dailies App</h1>
+
+      <!-- Header -->
+      <div class="app-header">
+        <div class="app-header-top">
+          <div class="app-brand">
+            <span class="brand-dot"></span>
+            <span class="brand-label">Dailies</span>
+          </div>
+          <span class="app-date" id="app-date"></span>
+        </div>
+        <h1 class="app-title">What's on your <em>mind</em> today?</h1>
+      </div>
+
+      <!-- Progress Card -->
       <div class="stat-container">
         <div class="details">
-          <h3>Keep it Up! You got this!</h3>
+          <div class="stat-label-row">
+            <h3 id="progress-message">Keep it up! You got this!</h3>
+            <span class="stat-percent" id="stat-percent">0%</span>
+          </div>
           <div id="progressbar">
             <div id="progress"></div>
           </div>
         </div>
         <div class="stats-number">
-          <p id="numbers">0 / 0</p>
+          <p id="numbers">0<span>/0</span></p>
         </div>
       </div>
+
+      <!-- Input -->
       <form action="" class="input-area">
-        <input type="text" placeholder="Add a new task..." id="task-input">
-        <button type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i></button>
+        <div class="input-wrap">
+          <i class="fa-solid fa-pen-to-square input-icon"></i>
+          <input type="text" placeholder="Add a new task..." id="task-input" autocomplete="off">
+        </div>
+        <button type="submit" id="add-task-btn" aria-label="Add task">
+          <i class="fa-solid fa-plus"></i>
+        </button>
       </form>
-      <div class="todos-container">
-        <ul id="task-list">
-        </ul>
-        <img class="empty-image" src="image/no-image.png"  alt="empty">
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Done</button>
       </div>
+
+      <!-- Task List -->
+      <div class="todos-container">
+        <ul id="task-list"></ul>
+        <div class="empty-state" id="empty-state">
+          <img class="empty-image" src="image/no-image.png" alt="No tasks">
+          <p class="empty-label">No tasks yet, add one above!</p>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="app-footer" id="app-footer">
+        <span class="footer-count" id="remaining-count"></span>
+        <button class="clear-btn" id="clear-completed">
+          <i class="fa-solid fa-broom"></i> Clear Done
+        </button>
+      </div>
+
     </div>
   </div>
 
   <script src="script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
-</body> 
+</body>
 </html>
